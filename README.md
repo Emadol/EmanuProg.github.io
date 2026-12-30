@@ -1,11 +1,24 @@
+<a id="inizio"></a>
+
+<div align="center">
+
 # 🚀 EmanuProg — Il portfolio di Emanuele Dolce
 
-> EmanuProg è il sito delle applicazioni e dei progetti "open source" di Emanuele.
-> Realizzato da **Emanuele Dolce** ✨
+**EmanuProg è il sito delle applicazioni e dei progetti "open source" di Emanuele.**
 
-🌐 **Online:** [emanuprog.work](https://emanuprog.work/) · 🐙 **GitHub:** [@Emadol](https://github.com/Emadol) · 🔗 emanuprog.me
+![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white)
+![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=for-the-badge)
+![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)
+![Bootstrap](https://img.shields.io/badge/Bootstrap_5-7952B3?style=for-the-badge&logo=bootstrap&logoColor=white)
+![GitHub Pages](https://img.shields.io/badge/GitHub_Pages-222222?style=for-the-badge&logo=githubpages&logoColor=white)
 
-ℹ️ Il sito è in inglese; questa guida è in italiano.
+### [🌐 Visita il sito](https://emanuprog.work/) · [📄 Leggi il CV](assets/esrc/CV.pdf) · [🐙 GitHub](https://github.com/Emadol) · [✉️ Scrivimi](https://emanuprog.work/#contact)
+
+🔗 emanuprog.me · ℹ️ Il sito è in inglese, questa guida è in italiano.
+
+👇 **Clicca sui triangoli ▶ per aprire le sezioni**
+
+</div>
 
 ---
 
@@ -19,6 +32,7 @@
 - [🗂️ Struttura del progetto](#️-struttura-del-progetto)
 - [🖥️ Avvio in locale](#️-avvio-in-locale)
 - [🚢 Pubblicazione](#-pubblicazione)
+- [🎯 Prova tu stesso](#-prova-tu-stesso)
 - [♿ Accessibilità](#-accessibilità)
 - [🔐 Sicurezza e privacy](#-sicurezza-e-privacy)
 - [🛠️ Modificare il sito](#️-modificare-il-sito)
@@ -49,16 +63,69 @@
 
 ## 💼 Progetti
 
-| | Progetto | Link |
-|---|---|---|
-| ▶️ | Canale **YouTube** | [youtube.com/@emanu680](https://www.youtube.com/@emanu680) |
-| 🎓 | Corsi su **Udemy** | [udemy.com/user/emanu-680](https://www.udemy.com/user/emanu-680/) |
-| 🐙 | Profilo **GitHub** | [github.com/Emadol](https://github.com/Emadol) |
-| 🏛️ | **SCU** — sito del museo realizzato durante il Servizio Civile Universale | [Museo Civico Castellana Sicula](https://emadol.github.io/MuseoCivicoCastellanaSicula/) |
-| 🎮 | **HANGMAN THE GAME** — progetto di gruppo scolastico per la Maker Faire Roma 2023 | [hangmangame.it](https://hangmangame.it/) · [file del progetto](https://github.com/HangMan-The-Game) · [versione PC](https://github.com/Emadol/hangman_the_game_PC_version) |
-| 🚁 | Attestato drone **Open Subcategory A1-A3** | [attestato](assets/esrc/UAV-certificate.jpg) |
+<details>
+<summary>▶️ <b>YouTube</b></summary>
+<br>
+
+Il canale YouTube di Emanuele.
+
+👉 [Apri il canale](https://www.youtube.com/@emanu680)
+
+</details>
+
+<details>
+<summary>🎓 <b>Udemy</b></summary>
+<br>
+
+Tutti i corsi di Emanuele su Udemy.
+
+👉 [Vedi i corsi](https://www.udemy.com/user/emanu-680/)
+
+</details>
+
+<details>
+<summary>🐙 <b>GitHub</b></summary>
+<br>
+
+Il profilo con il codice dei progetti.
+
+👉 [Apri il profilo](https://github.com/Emadol)
+
+</details>
+
+<details>
+<summary>🏛️ <b>SCU</b></summary>
+<br>
+
+Il sito del museo realizzato durante il Servizio Civile Universale.
+
+👉 [Museo Civico Castellana Sicula](https://emadol.github.io/MuseoCivicoCastellanaSicula/)
+
+</details>
+
+<details>
+<summary>🎮 <b>HANGMAN THE GAME</b></summary>
+<br>
+
+Progetto di gruppo scolastico per la Maker Faire Roma 2023.
+
+👉 [Sito](https://hangmangame.it/) · [File del progetto](https://github.com/HangMan-The-Game) · [Versione PC](https://github.com/Emadol/hangman_the_game_PC_version)
+
+</details>
+
+<details>
+<summary>🚁 <b>Open Subcategory A1-A3</b></summary>
+<br>
+
+Attestato per pilotare i droni secondo le regole europee.
+
+👉 [Guarda l'attestato](assets/esrc/UAV-certificate.jpg)
+
+</details>
 
 📄 **CV:** [assets/esrc/CV.pdf](assets/esrc/CV.pdf)
+
+<p align="right"><a href="#inizio">⬆️ Torna su</a></p>
 
 ---
 
@@ -84,12 +151,20 @@
 
 È un **sito statico**: nessuna compilazione, nessun framework, nessun server applicativo, niente da installare.
 
+```mermaid
+flowchart LR
+    V([🧑 Visitatore]) --> P[📄 index.html]
+    P --> C[🎨 CSS]
+    P --> J[⚡ JavaScript]
+    P --> F[✉️ Modulo] --> W[(Web3Forms)] --> E([📬 E-mail])
+```
+
 - 🧱 **HTML** — tutti i contenuti sono in `index.html`
 - 🎨 **CSS** — Bootstrap 5, più `site.css` (impaginazione e grafica) e `motion.css` (animazioni)
 - ⚡ **JavaScript** — puro, senza librerie di animazione
   - `site.js`: menu mobile, sezione attiva, pulsante "torna su", profondità della copertina, riflettore, pulsanti magnetici
   - `motion.js`: avanzamento dello scorrimento, freccette, nastro, comparse, onda, inclinazione delle schede
-- 🪟 **Finestre dei progetti** — finestre modali di Bootstrap: si chiudono con `Esc` e il focus torna alla scheda
+- 🪟 **Finestre dei progetti** — finestre modali di Bootstrap: si chiudono con <kbd>Esc</kbd> e il focus torna alla scheda
 - ✉️ **Modulo di contatto** — il browser lo invia a [Web3Forms](https://web3forms.com/), che lo inoltra via e-mail
 - 🔤 **Caratteri** — Montserrat e Lato da Google Fonts; icone Font Awesome 4 (locali)
 
@@ -98,6 +173,10 @@
 ---
 
 ## 🗂️ Struttura del progetto
+
+<details>
+<summary>👀 <b>Mostra i dettagli</b></summary>
+<br>
 
 ```text
 📦 EmanuProg.github.io
@@ -114,9 +193,15 @@
 └── 📄 CNAME                   # dominio personalizzato
 ```
 
+</details>
+
 ---
 
 ## 🖥️ Avvio in locale
+
+<details>
+<summary>👀 <b>Mostra i dettagli</b></summary>
+<br>
 
 ```bash
 git clone https://github.com/Emadol/EmanuProg.github.io.git
@@ -125,6 +210,8 @@ python -m http.server 8000
 ```
 
 Poi apri 👉 <http://localhost:8000>
+
+</details>
 
 ---
 
@@ -141,6 +228,16 @@ Il sito è su **GitHub Pages** con il dominio `emanuprog.work`.
 
 ---
 
+## 🎯 Prova tu stesso
+
+- [ ] 🖱️ Muovi il mouse e guarda le freccette
+- [ ] 📊 Scorri fino a vedere **100%**
+- [ ] 🃏 Passa sopra una scheda del portfolio
+- [ ] 💧 Clicca un pulsante e guarda l'onda
+- [ ] ⌨️ Apri un progetto con <kbd>Tab</kbd> e <kbd>Invio</kbd>, poi chiudi con <kbd>Esc</kbd>
+
+---
+
 ## ♿ Accessibilità
 
 ⌨️ Navigazione da tastiera con focus visibile · ⏭️ Link per saltare al contenuto · 🏷️ Campi del modulo con etichette · 🖼️ Testo alternativo per le immagini significative · 👆 Comandi comodi al tocco · 📱 Adatto da telefono a schermo grande · 😌 Supporto a "riduci movimento"
@@ -149,14 +246,24 @@ Il sito è su **GitHub Pages** con il dominio `emanuprog.work`.
 
 ## 🔐 Sicurezza e privacy
 
+<details>
+<summary>👀 <b>Mostra i dettagli</b></summary>
+<br>
+
 - 🚫 Nessuno script di analisi o tracciamento
 - 🛡️ Una Content Security Policy limita gli script ai file del sito
 - 🔑 La chiave di accesso Web3Forms è pubblica per come funziona il servizio; non aggiungere mai chiavi segrete al codice
 - 🌍 Google Fonts e Web3Forms sono servizi esterni
 
+</details>
+
 ---
 
 ## 🛠️ Modificare il sito
+
+<details>
+<summary>👀 <b>Mostra i dettagli</b></summary>
+<br>
 
 | Voglio… | Modifica |
 |---|---|
@@ -164,6 +271,8 @@ Il sito è su **GitHub Pages** con il dominio `emanuprog.work`.
 | ➕ Aggiungere un progetto | Una scheda nella lista `works` e la sua finestra in fondo a `index.html` |
 | 🎨 Cambiare i colori | Le variabili all'inizio di `assets/css/site.css` |
 | 🎞️ Cambiare o togliere un'animazione | `assets/css/motion.css` e `assets/js/motion.js` |
+
+</details>
 
 ---
 
@@ -182,3 +291,5 @@ Le note legali e le informazioni su privacy e cookie sono nel [piè di pagina de
 ---
 
 💜 *Fatto con curiosità, codice e un drone o due.* 🚁
+
+<p align="center"><a href="#inizio">⬆️ Torna su</a></p>
