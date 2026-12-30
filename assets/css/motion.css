@@ -1,0 +1,60 @@
+/* Extra motion. motion.js adds nothing when the visitor asks for reduced motion,
+   except the scroll position indicator, which is information rather than decoration. */
+
+/* Things sliding in from the sides must never cause sideways scrolling */
+html, main { overflow-x: clip; }
+
+/* Scroll position: bar along the top, percentage in the back-to-top button */
+.progress-bar-top { position: fixed; inset: 0 0 auto; z-index: 1040; height: 4px; transform-origin: 0 50%; transform: scaleX(var(--progress, 0)); background: linear-gradient(90deg, var(--plum), var(--lilac), var(--sun)); pointer-events: none; }
+.to-top { width: 60px; height: 60px; align-content: center; gap: 0; background: radial-gradient(closest-side, var(--black) 84%, transparent 86%), conic-gradient(var(--sun) calc(var(--progress, 0) * 1turn), #4a3b52 0); line-height: 1; }
+.to-top i { font-size: .8rem; }
+.to-top__value { font: 700 .72rem var(--display); }
+
+/* Arrows that chase the mouse. The normal cursor stays visible. */
+.arrow { position: fixed; left: 0; top: 0; z-index: 3000; width: 18px; height: 18px; margin: -9px 0 0 -9px; pointer-events: none; opacity: 0; transition: opacity .35s; }
+.arrow::before { content: ""; position: absolute; inset: 0; background: var(--lilac); clip-path: polygon(100% 50%, 0 0, 28% 50%, 0 100%); }
+.arrows-on .arrow { opacity: var(--alpha); }
+
+/* Elements that enter while scrolling */
+[data-reveal] { opacity: 0; translate: var(--from-x, 0) var(--from-y, 28px); transition: opacity .7s var(--ease) var(--delay, 0s), translate .7s var(--ease) var(--delay, 0s); }
+[data-reveal].is-in { opacity: 1; translate: 0 0; }
+
+/* Coloured line that draws itself under each section title */
+.section__title[data-reveal]::after { content: ""; display: block; width: 4rem; height: 6px; margin-top: .8rem; border-radius: 6px; background: var(--sun); transform-origin: left; scale: 0 1; transition: scale .8s .35s var(--ease); }
+.section__title[data-reveal].is-in::after { scale: 1 1; }
+
+/* Role ribbon: it moves only while the page scrolls */
+.ribbon { overflow: hidden; padding: 1.1rem 0; background: var(--lilac); color: var(--ink); rotate: -1.5deg; width: 104%; margin-left: -2%; }
+.ribbon__track { display: flex; gap: 2.5rem; width: max-content; font: 800 clamp(1.3rem, 3vw, 2.2rem) var(--display); letter-spacing: -.02em; white-space: nowrap; will-change: transform; }
+.ribbon__track span::after { content: "✦"; margin-left: 2.5rem; color: var(--plum); }
+
+/* Down arrow under the hero buttons */
+.cue { display: grid; place-items: center; width: 44px; height: 44px; color: var(--lilac); font-size: 1.4rem; text-decoration: none; animation: bob 1.6s ease-in-out 6; }
+@keyframes bob { 50% { translate: 0 8px; } }
+
+/* Hero: roles pop in one by one, the light behind breathes */
+.motion .roles li { animation: pop .5s var(--ease) both; animation-delay: calc(.7s + var(--i) * .09s); transition: background-color .2s, color .2s, translate .2s var(--ease); }
+.motion .roles li:hover { background: var(--lilac); color: var(--ink); translate: 0 -4px; }
+@keyframes pop { from { opacity: 0; scale: .6; } }
+.motion .hero::before { animation: breathe 7s ease-in-out infinite alternate; }
+@keyframes breathe { to { scale: 1.18; opacity: .7; } }
+
+/* Buttons: click ripple */
+.btn-pill { position: relative; overflow: hidden; isolation: isolate; }
+.ripple { position: absolute; z-index: -1; width: 12px; height: 12px; margin: -6px 0 0 -6px; border-radius: 50%; background: var(--plum); opacity: .55; pointer-events: none; animation: ripple .6s ease-out forwards; }
+@keyframes ripple { to { scale: 30; opacity: 0; } }
+
+/* Project cards tilt towards the pointer */
+.motion .work__card { transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); transition: translate .4s var(--ease), transform .2s ease-out; }
+.motion .work__card:hover .work__plus { rotate: 90deg; }
+.work__plus { transition: rotate .35s var(--ease); }
+
+/* Skills light up, social icons spin */
+.skills li { transition: color .2s, border-color .2s, padding-left .25s var(--ease), opacity .7s var(--ease) var(--delay, 0s), translate .7s var(--ease) var(--delay, 0s); }
+.motion .skills li:hover { padding-left: .6rem; border-color: var(--plum); color: #6b3d7a; }
+.motion .social a:hover > * { animation: spin .6s var(--ease); }
+@keyframes spin { to { rotate: 1turn; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .cue, .ribbon { display: none; }
+}

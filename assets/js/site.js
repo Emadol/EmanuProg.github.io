@@ -37,47 +37,8 @@
   }, { passive: true });
   onScroll();
 
-  /* Portfolio reveal */
-  if (!reduced.matches && 'IntersectionObserver' in window) {
-    const observer = new IntersectionObserver((entries) => {
-      entries.filter((e) => e.isIntersecting).forEach((e) => {
-        e.target.classList.add('is-in');
-        observer.unobserve(e.target);
-      });
-    }, { rootMargin: '0px 0px -8% 0px' });
-    document.documentElement.classList.add('js-reveal');
-    $$('.work').forEach((el) => observer.observe(el));
-  }
-
   /* Pointer effects: mouse or trackpad only, never with reduced motion */
   if (!fine.matches || reduced.matches) return;
-
-  const ring = document.createElement('div');
-  ring.className = 'cursor';
-  ring.setAttribute('aria-hidden', 'true');
-  document.body.append(ring);
-
-  let tx = 0, ty = 0, x = 0, y = 0, frame = 0;
-  const follow = () => {
-    x += (tx - x) * 0.22;
-    y += (ty - y) * 0.22;
-    ring.style.transform = `translate3d(${x}px, ${y}px, 0)`;
-    // stop the loop once the ring has caught up
-    frame = Math.abs(tx - x) + Math.abs(ty - y) > 0.2 ? requestAnimationFrame(follow) : 0;
-  };
-
-  document.addEventListener('pointermove', (e) => {
-    if (e.pointerType === 'touch') return;
-    if (!ring.classList.contains('is-on')) { x = e.clientX; y = e.clientY; }
-    tx = e.clientX;
-    ty = e.clientY;
-    ring.classList.add('is-on');
-    const target = e.target instanceof Element ? e.target : null;
-    ring.classList.toggle('is-link', !!target?.closest('a, button'));
-    if (target?.closest('input, textarea')) ring.classList.remove('is-on');
-    if (!frame) frame = requestAnimationFrame(follow);
-  }, { passive: true });
-  document.documentElement.addEventListener('pointerleave', () => ring.classList.remove('is-on'));
 
   hero.addEventListener('pointermove', (e) => {
     portrait.style.setProperty('--px', `${(e.clientX / window.innerWidth - 0.5) * 18}px`);

@@ -89,10 +89,6 @@ img { max-width: 100%; height: auto; }
 .work__title { font: 700 clamp(1.05rem, 1.8vw, 1.35rem) var(--display); letter-spacing: -.02em; }
 .work__plus { flex: none; width: 2.25rem; aspect-ratio: 1; border-radius: 50%; background: linear-gradient(var(--white) 0 0) center / 14px 2px no-repeat, linear-gradient(var(--white) 0 0) center / 2px 14px no-repeat, rgba(255, 255, 255, .14); }
 
-/* Reveal (only when JS is running) */
-.js-reveal .work { opacity: 0; transform: translateY(32px); transition: opacity .7s var(--ease), transform .7s var(--ease); }
-.js-reveal .work.is-in { opacity: 1; transform: none; }
-
 /* Skills */
 .about { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 3rem; align-items: start; }
 .about__head { position: sticky; top: 7rem; }
@@ -138,11 +134,6 @@ img { max-width: 100%; height: auto; }
 .sheet a:not(.btn-pill) { color: #6b3d7a; font-weight: 700; }
 .sheet .modal-footer { justify-content: center; border: 0; padding-bottom: 1.25rem; }
 .modal-backdrop.show { opacity: .8; }
-
-/* Cursor follower: the native cursor stays visible */
-.cursor { position: fixed; left: 0; top: 0; z-index: 3000; width: 34px; height: 34px; margin: -17px 0 0 -17px; border: 1.5px solid var(--white); border-radius: 50%; mix-blend-mode: difference; pointer-events: none; opacity: 0; transition: opacity .2s, scale .25s var(--ease); }
-.cursor.is-on { opacity: .8; }
-.cursor.is-link { scale: 1.6; }
 
 /* Entrance */
 @media (prefers-reduced-motion: no-preference) {
