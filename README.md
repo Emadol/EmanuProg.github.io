@@ -224,7 +224,7 @@ Il sito è su **GitHub Pages** con il dominio `emanuprog.work`.
 3. 🔀 Unisci in `main`
 4. 🤖 GitHub Actions pubblica in automatico
 
-⚠️ Ogni push su `main` va online. I workflow pubblicano il repository, quindi **non salvare mai nulla di privato**.
+⚠️ Ogni push su `main` va online. Il workflow pubblica il repository, quindi **non salvare mai nulla di privato**.
 
 ---
 
