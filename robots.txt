@@ -1,1 +1,3 @@
-no bots actives.
+User-agent: *
+Allow: /
+Sitemap: https://emanuprog.work/sitemap.xml

@@ -116,6 +116,7 @@ img { max-width: 100%; height: auto; }
 .social a { display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; background: var(--raise); color: var(--white); font-size: 1.25rem; transition: background-color .25s, translate .25s var(--ease); }
 .social a, .to-top, .social a:hover, .to-top:hover { text-decoration: none; }
 .social a:hover { background: var(--plum); translate: 0 -3px; }
+.social__pec { display: block; font: 800 .8rem var(--display); letter-spacing: .02em; }
 .footer .copyright { background: transparent; padding-top: 2rem; border-top: 1px solid rgba(255, 255, 255, .12); text-align: center; }
 
 .to-top { position: fixed; right: 1rem; bottom: 1rem; z-index: 1020; display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; background: var(--plum); color: var(--white); opacity: 0; visibility: hidden; transition: opacity .25s, visibility .25s; }
@@ -159,6 +160,7 @@ img { max-width: 100%; height: auto; }
   .roles li { font-size: .85rem; }
   .work--wide, .work--narrow { grid-column: 1 / -1; }
   .skills, .footer__top { grid-template-columns: minmax(0, 1fr); }
+  .social { gap: .5rem; }
 }
 
 @media (prefers-reduced-motion: reduce) {

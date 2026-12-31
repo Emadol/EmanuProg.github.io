@@ -12,6 +12,12 @@
   };
   menu.querySelectorAll('a').forEach((a) => a.addEventListener('click', closeMenu));
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeMenu(); });
+  // scrolling down closes the open menu; only the button opens it again
+  let lastY = window.scrollY;
+  window.addEventListener('scroll', () => {
+    if (window.scrollY > lastY) closeMenu();
+    lastY = window.scrollY;
+  }, { passive: true });
 
   /* Scroll: back-to-top, current section, gentle hero depth. One frame per burst of events. */
   const toTop = document.querySelector('.to-top');
